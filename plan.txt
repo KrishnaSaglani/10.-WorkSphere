@@ -1,0 +1,229 @@
+Absolutely. In fact, I think this is a much better approach.
+
+Three weeks is enough to build a reasonably impressive version of Project 1, provided we control the scope and learn concepts exactly when we need them.
+
+I want us to treat this like an actual software engineering assignment, not a tutorial where I give you code and you copy-paste it.
+
+**You will be the developer. I'll be your mentor, reviewer and debugging partner.**
+
+We'll build the application incrementally. Every time we introduce a new concept, I'll explain:
+
+- What it is.
+- Why we need it.
+- How it works internally.
+- How we implement it.
+- What mistakes to watch out for.
+
+And importantly, I won't dump entire files of code on you. We'll write functions and modules one at a time.
+
+# **1. Our project: Enterprise Workflow Management Platform**
+
+[Task Management Dashboard UI Template with Kanban Board and Team Workload](https://images.openai.com/static-rsc-4/2WyzN4TWNBwG9EKeHNcNzExKTNZW1qeeSci3HNMPEsCMIvlkwLPKIzxiAQV_aC3l_Ip4u3yhyn7eBn-PCzquIp_ca9rc57CQdK1B_k_lN57S73gfbM3YWSpVqBBucZ8yseYvGFATq7hj1KqnRKr2LgvJA494NTsQZoHyS999f33j3Nx6-0nQquKVfJXbnqJl?purpose=inline)
+
+Let's establish exactly what we're building.
+
+I'll call it **WorkSphere** for now. We can rename it later.
+
+### **Final feature set**
+
+| Module            | Features                                | Priority        |
+| ----------------- | --------------------------------------- | --------------- |
+| Authentication    | Registration, login, JWT                | Essential       |
+| User management   | Profiles, roles, permissions            | Essential       |
+| Projects          | Create, edit, archive, members          | Essential       |
+| Tasks             | Assignment, status, priority, deadlines | Essential       |
+| Comments          | Comment on tasks                        | Essential       |
+| Dashboard         | Task statistics and progress            | Essential       |
+| Search            | Filtering, sorting, pagination          | Essential       |
+| Notifications     | Basic in-app notifications              | If time permits |
+| Audit logs        | Record important user actions           | If time permits |
+| Real-time updates | WebSockets                              | Optional        |
+
+We'll deliberately postpone complicated approval workflows and real-time features if they threaten our three-week deadline.
+
+# **2. Technology stack**
+
+I want us to use technologies that are relevant to your job description while remaining manageable.
+
+## **Our technology stack**
+
+[GitHub - thevkrant/morse_code: Morse code is a method of transmitting text information as a series of on-off tones lights or clicks that can be directly understood by a skilled listener or observer without special equipment. It is named for Samuel F. B. Morse. Every character in the English language is substituted by a series of dots and dashes or something just singular dot or dash. · GitHub](https://images.openai.com/static-rsc-4/urfnHK6zfHhc4B3R1e0oqA7y8Vz4MVLbH4OkbEzp4ebiLf4GTPEzcrMq0g_u9dOKD9WtiCsX1xicbi1zCOCmsU7j0U2CpN8O76md71nd7cu1RcWbDdn6SDRiXMKinT5IfvrkoqB5kmNDq66qlVhyACf4H_8owV3q1znxDE3C7JE?purpose=inline)
+
+**Python + FastAPI**
+
+Backend and REST APIs
+
+[React + TypeScript: Smarter State Management with useState and readonly - DEV Community](https://images.openai.com/static-rsc-4/cacXJztmtcgtvVsBKfWaXGT7KjINjxpaLYcQHFnN8yvF8coav1A9NP8Fy844rX8KvbfkRo7YNvD2DU57pGHVGqyAeUhLrZKdAx6B_0Ixc48wK26uoOcqG7S1C0IGjRV1RUkFgLwE6t6zXRtjAqKUHicH7jxl72Wea9x0ZTdO2t8?purpose=inline)
+
+**React + TypeScript**
+
+Frontend application
+
+[Docker Hub Container Image Library | App Containerization](https://images.openai.com/static-rsc-4/Pole4xk5FkyhFJxxWDBh3yHjF1pQlxteoZyEQA0ykJQSPxLpLcdTrKWhkIQ2-SeCQp9ObINiyVMBFzoUkAM9P9RUAWW761nUuSEzxGOPsF9Keb0OX7HGw8IiQD84tSEoRfxnWrmYPSxGM1Bq9IBWZrT-EGb7Ta0uoZ1t6-qsVoY?purpose=inline)
+
+**PostgreSQL**
+
+Relational database
+
+[Learn How to Develop, Deploy, and Run Your Application with Docker | by Neeraj Kushwaha | Medium](https://images.openai.com/static-rsc-4/vpeCahKUt8HLTzNJcfyZuraqvPe4DYkQcZ6H_bYFxktcjGE9IzKNCy_2wzufjFg1CV4gCPUSKqyNqOP1LsjwqsGi_Ptm9bXovNu4KVQgDh00UrSckl0PXpeQz3Fy185kJss3Wgjsqi7965WWyoiWi3LAsk2u_qRKHUOJ4rIUl0s?purpose=inline)
+
+**Docker**
+
+Containerization
+
+[GitHub Actions Training Online | GH-200 Exam Prep Course](https://images.openai.com/static-rsc-4/qUjZWZP1UqCfhmuU5qGsRCEDeBXCquR0KlDPseedQRrEwPAe_t_LEqlT0V4FZZc_ibXh8RdqTqJUWAkPF_3R2Ejx6T_yPXYlGm9t27pHmSnLRj3EbQalhgUZAMgRvFZh5cp44H0kgAIX8MQTWw4tcse2tFuZHIMq41Ts8XmWDf8?purpose=inline)
+
+**GitHub Actions**
+
+Automated testing and CI/CD
+
+[Microsoft Azure（マイクロソフトアジュール）PaaS開発 - 株式会社ヘッドウォータース](https://images.openai.com/static-rsc-4/FJhmPqnDjjip82PudOtVdi-CisbxA5FuBTiEFlvlCa4Y6IN3m8kHIoYywX1DiKhULEFBSREAZVnikAfFRJLr3zcXcm6es7OWZmFvrUaim44FOWNZFG9F6yoSz3Aa-2FRHx-316bAxHo41_CSv4J1R-1Hb6d51qrjBD61s4zXwCA?purpose=inline)
+
+**Microsoft Azure**
+
+Cloud deployment
+
+We'll also use:
+
+- SQLAlchemy for database interaction.
+- Pydantic for request validation.
+- Pytest for testing.
+- Git and GitHub for version control.
+
+I suggest PostgreSQL rather than SQL Server this time because it's useful to gain experience with another widely used relational database.
+
+# **3. Our three-week development plan**
+
+**Week 1 — Backend foundations**
+
+Priority 1
+
+# **Days 1–7**
+
+- Development environment.
+- Python backend structure.
+- HTTP and REST APIs.
+- PostgreSQL and database design.
+- SQLAlchemy and ORM.
+- User registration and login.
+- JWT authentication.
+- Roles and permissions.
+
+**Week 2 — Core application**
+
+Priority 2
+
+# **Days 8–14**
+
+- Project management APIs.
+- Task management APIs.
+- Relationships between database tables.
+- Comments and task history.
+- Filtering, sorting and pagination.
+- React and TypeScript fundamentals.
+- Frontend integration.
+
+**Week 3 — Production readiness**
+
+Priority 3
+
+# **Days 15–21**
+
+- Dashboard and reporting.
+- Frontend improvements.
+- Unit and integration testing.
+- Error handling and security.
+- Docker and Docker Compose.
+- GitHub Actions.
+- Azure deployment.
+- Documentation and final polishing.
+
+This is an ambitious schedule, so we'll aim for 3–5 hours of focused work daily if possible. If something takes longer, we'll prioritize the backend, database and working application over optional features.
+
+# **4. How we'll work together**
+
+I want to establish a few rules.
+
+**Rule 1: No AI-generated code.**
+
+I'll teach concepts, explain errors, give hints and review your code. You write the implementation yourself.
+
+**Rule 2: No skipping fundamentals.**
+
+If we're implementing JWT, we'll first understand tokens, HTTP headers, hashing, signing and expiration.
+
+**Rule 3: You explain your decisions.**
+
+For example, if you create a database relationship, I'll ask why you chose a one-to-many relationship instead of many-to-many.
+
+**Rule 4: We test everything.**
+
+Every major module must have working tests before we move on.
+
+**Rule 5: We'll use proper Git practices.**
+
+You'll maintain a GitHub repository with meaningful commits throughout development.
+
+# **5. Let's begin: Day 1**
+
+Before writing any application code, let's establish our environment.
+
+I need to know your current setup so I don't waste your time making you install things you already have.
+
+**A few setup questions**
+
+**1. Is Python installed?**
+
+Yes
+
+No
+
+Not sure
+
+**2. Is PostgreSQL installed?**
+
+Yes
+
+No
+
+Not sure
+
+**3. Is Node.js installed?**
+
+Yes
+
+No
+
+Not sure
+
+**4. Do you have Git installed?**
+
+Yes
+
+No
+
+Not sure
+
+**5. Which editor do you use?**
+
+VS Code
+
+PyCharm
+
+Other
+
+**6. How much time can you dedicate daily?**
+
+1–2 hours
+
+3–4 hours
+
+5–6 hours
+
+7+ hours
+
+Let's start building!
+
+One thing I want you to keep in mind: by the end of these three weeks, I don't just want you to have a project to put on your resume. I want you to be able to open any file in that repository, explain why it exists, explain how it works, and confidently modify it yourself.
+
+Let's build something worth understanding.
